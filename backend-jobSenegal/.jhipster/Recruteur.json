@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211125"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nomEntreprise",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "secteurActivite",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "adresseEntreprise",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Recruteur",
+  "relationships": [
+    {
+      "otherEntityName": "utilisateur",
+      "relationshipName": "utilisateur",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

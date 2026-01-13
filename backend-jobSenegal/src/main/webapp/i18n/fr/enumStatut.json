@@ -1,0 +1,11 @@
+{
+  "jobSenegaApp": {
+    "EnumStatut": {
+      "null": "",
+      "EN_ATTENTE": "EN_ATTENTE",
+      "EN_REVUE": "EN_REVUE",
+      "ACCEPTEE": "ACCEPTEE",
+      "REFUSEE": "REFUSEE"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211126"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fichier",
+      "fieldType": "Blob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateDepot",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "estPublic",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "CV",
+  "relationships": [
+    {
+      "otherEntityName": "candidat",
+      "relationshipName": "candidat",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

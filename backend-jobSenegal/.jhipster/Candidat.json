@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211124"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dateNaissance",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "niveauEtude",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "competences",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Candidat",
+  "relationships": [
+    {
+      "otherEntityName": "utilisateur",
+      "relationshipName": "utilisateur",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

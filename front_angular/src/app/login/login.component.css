@@ -1,0 +1,42 @@
+/* body {
+  background-color: #f3f2ef;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+input:focus {
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 0.2rem rgba(10, 102, 194, 0.25);
+} */
+
+body {
+  background-color: #f3f2ef;
+}
+
+button {
+  height: 45px;
+  font-weight: 500;
+}
+
+input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(10, 102, 194, 0.25);
+  border-color: #0a66c2;
+}
+
+.navbar {
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .navbar-nav .btn {
+    margin-top: 5px;
+  }
+
+  .navbar-collapse {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+}

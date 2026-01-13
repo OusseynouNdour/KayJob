@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche Globale</title>
+</head>
+
+<body>
+    <div class="container mt-3">
+        <input [(ngModel)]="keyword" placeholder="🔍 Rechercher dans toutes les entités" class="form-control mb-3" aria-label="Recherche globale" />
+
+        <button (click)="search()" class="btn btn-primary mb-3">Rechercher</button>
+
+        <div *ngIf="results">
+            <div *ngIf="results.utilisateurs?.length">
+                <h5>Utilisateurs</h5>
+                <ul>
+                    <li *ngFor="let u of results.utilisateurs">
+                        {{ u.nom }} {{ u.prenom }} ({{ u.email }})
+                    </li>
+                </ul>
+            </div>
+
+            <div *ngIf="results.offres?.length">
+                <h5>Offres d'emploi</h5>
+                <ul>
+                    <li *ngFor="let o of results.offres">
+                        {{ o.titre }} - {{ o.description }}
+                    </li>
+                </ul>
+            </div>
+
+            <div *ngIf="results.localisations?.length">
+                <h5>Localisations</h5>
+                <ul>
+                    <li *ngFor="let l of results.localisations">
+                        {{ l.ville }} - {{ l.region }}
+                    </li>
+                </ul>
+            </div>
+
+            <div *ngIf="results.candidats?.length">
+                <h5>Candidats</h5>
+                <ul>
+                    <li *ngFor="let c of results.candidats">
+                        {{ c.niveauEtude }} - {{ c.competences }}
+                    </li>
+                </ul>
+            </div>
+
+            <div *ngIf="results.recruteurs?.length">
+                <h5>Recruteurs</h5>
+                <ul>
+                    <li *ngFor="let r of results.recruteurs">
+                        {{ r.nomEntreprise }} - {{ r.secteurActivite }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

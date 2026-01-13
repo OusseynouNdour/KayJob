@@ -1,0 +1,114 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-cv-heading" data-cy="CVCreateUpdateHeading" jhiTranslate="jobSenegaApp.cV.home.createOrEditLabel">
+        Créer ou éditer un CV
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jobSenegaApp.cV.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let fichierRef = editForm.get('fichier')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_fichier" jhiTranslate="jobSenegaApp.cV.fichier">Fichier</label>
+          <div>
+            @if (fichierRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('fichierContentType')!.value }}, {{ byteSize(fichierRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ fichier: undefined, fichierContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_fichier"
+              data-cy="fichier"
+              (change)="setFileData($event, 'fichier', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input type="hidden" class="form-control" name="fichier" id="field_fichier" data-cy="fichier" formControlName="fichier" />
+          <input
+            type="hidden"
+            class="form-control"
+            name="fichierContentType"
+            id="field_fichierContentType"
+            formControlName="fichierContentType"
+          />
+          @if (fichierRef.invalid && (fichierRef.dirty || fichierRef.touched)) {
+            <div>
+              @if (editForm.get('fichier')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateDepot" jhiTranslate="jobSenegaApp.cV.dateDepot">Date Depot</label>
+          <div class="d-flex">
+            <input
+              id="field_dateDepot"
+              data-cy="dateDepot"
+              type="datetime-local"
+              class="form-control"
+              name="dateDepot"
+              formControlName="dateDepot"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_estPublic" jhiTranslate="jobSenegaApp.cV.estPublic">Est Public</label>
+          <input type="checkbox" class="form-check" name="estPublic" id="field_estPublic" data-cy="estPublic" formControlName="estPublic" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_candidat" jhiTranslate="jobSenegaApp.cV.candidat">Candidat</label>
+          <select
+            class="form-control"
+            id="field_candidat"
+            data-cy="candidat"
+            name="candidat"
+            formControlName="candidat"
+            [compareWith]="compareCandidat"
+          >
+            <option [ngValue]="null"></option>
+            @for (candidatOption of candidatsSharedCollection; track $index) {
+              <option [ngValue]="candidatOption">{{ candidatOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

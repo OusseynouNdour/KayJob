@@ -1,0 +1,56 @@
+<!-- Barre de navigation responsive -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top px-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-primary" href="#">
+      Job<span class="text-dark">Senegal</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+      aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item me-2">
+          <a routerLink="login" class="btn btn-outline-primary w-100">S’identifier</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="register" class="btn btn-primary w-100">S’inscrire</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-white">
+  <div class="row w-100 px-4 py-5">
+    <!-- Partie gauche -->
+    <div class="col-md-6 d-flex flex-column justify-content-center align-items-start p-5">
+      <h1 class="display-4 fw-bold mb-4 text-dark">Bienvenue dans votre<br>communauté professionnelle</h1>
+
+      <button class="btn btn-outline-primary mb-3 w-100 d-flex align-items-center justify-content-center">
+        <img src="https://img.icons8.com/color/16/000000/google-logo.png" class="me-2" />
+        Se connecter avec Google
+      </button>
+
+      <button class="btn btn-outline-dark mb-3 w-100 d-flex align-items-center justify-content-center">
+        <img src="https://img.icons8.com/color/16/000000/microsoft.png" class="me-2" />
+        Continuer avec Microsoft
+      </button>
+
+      <small class="text-muted mt-2">
+        En cliquant sur Continuer, vous acceptez nos
+        <a href="#" class="text-decoration-none">Conditions</a> et notre
+        <a href="#" class="text-decoration-none">Politique de confidentialité</a>.
+      </small>
+
+      <p class="mt-4">Nouveau sur JobSenegal ? <a routerLink="/inscription" class="text-primary text-decoration-none">S'inscrire</a></p>
+    </div>
+
+    <!-- Partie droite (illustration) -->
+    <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center">
+      <img src="undraw_interview_yz52.png" class="img-fluid" alt="illustration" style="max-height: 500px;" />
+    </div>
+  </div>
+</div>

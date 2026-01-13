@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (utilisateur(); as utilisateurRef) {
+      <div>
+        <h2 data-cy="utilisateurDetailsHeading"><span jhiTranslate="jobSenegaApp.utilisateur.detail.title">Utilisateur</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.nom">Nom</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.prenom">Prenom</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.prenom }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.email">Email</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.telephone }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.password">Password</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.password }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.dateInscription">Date Inscription</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.dateInscription | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.actif">Actif</span></dt>
+          <dd>
+            <span>{{ utilisateurRef.actif }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.utilisateur.role">Role</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jobSenegaApp.EnumRole.' + (utilisateurRef.role ?? 'null')">{{
+              { null: '', CANDIDAT: 'CANDIDAT', RECRUTEUR: 'RECRUTEUR', ADMIN: 'ADMIN' }[utilisateurRef.role ?? 'null']
+            }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/utilisateur', utilisateurRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

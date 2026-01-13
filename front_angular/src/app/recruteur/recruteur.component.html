@@ -1,0 +1,196 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Espace Recruteur</h5>
+        </div>
+        <div class="card-body">
+          <div class="nav flex-column nav-pills">
+            <a class="nav-link" [class.active]="currentTab === 'offres'" (click)="switchTab('offres')">Mes Offres</a>
+            <a class="nav-link" [class.active]="currentTab === 'candidatures'" (click)="switchTab('candidatures')">Candidatures</a>
+            <a class="nav-link" [class.active]="currentTab === 'nouvelle-offre'" (click)="switchTab('nouvelle-offre')">Nouvelle Offre</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+      <!-- Mes Offres -->
+      <div *ngIf="currentTab === 'offres'">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Mes Offres d'Emploi</h4>
+            <span class="badge bg-primary">{{ offres.length }} offres</span>
+          </div>
+          <div class="card-body">
+            <div class="row" *ngIf="offres.length === 0">
+              <div class="col-12 text-center py-4">
+                <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+                <p class="text-muted">Aucune offre publiée pour le moment</p>
+                <button class="btn btn-primary" (click)="switchTab('nouvelle-offre')">
+                  Créer ma première offre
+                </button>
+              </div>
+            </div>
+
+            <div class="row" *ngIf="offres.length > 0">
+              <div class="col-12" *ngFor="let offre of offres">
+                <div class="card mb-3">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div class="flex-grow-1">
+                        <h5 class="card-title">{{ offre.titre }}</h5>
+                        <p class="card-text">{{ offre.description }}</p>
+                        <div class="mb-2">
+                          <!-- CORRECTION : Utiliser les bonnes propriétés -->
+                          <span class="badge bg-secondary me-2">{{ offre.typeContratId }}</span>
+                          <span class="badge bg-info me-2">{{ offre.localisationId }}</span>
+                          <span class="badge bg-success me-2">{{ offre.salaireMax | currency:'XOF':'symbol':'1.0-0' }}</span>
+                          <span class="badge ms-2" [ngClass]="getBadgeClass(offre.estActive || false)">
+                            {{ offre.estActive ? 'Active' : 'Inactive' }}
+                          </span>
+                        </div>
+                        <small class="text-muted">
+                          Publiée le {{ offre.datePublication | date:'dd/MM/yyyy' }} •
+                          Expire le {{ offre.dateExpiration | date:'dd/MM/yyyy' }}
+                        </small>
+                      </div>
+                      <div class="btn-group ms-3">
+                        <button class="btn btn-outline-primary btn-sm"
+                                (click)="modifierOffre(offre)">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm"
+                                (click)="supprimerOffre(offre.id!)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn btn-outline-warning btn-sm"
+                                *ngIf="offre.estActive"
+                                (click)="desactiverOffre(offre.id!)">
+                          <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="btn btn-outline-success btn-sm"
+                                *ngIf="!offre.estActive"
+                                (click)="activerOffre(offre.id!)">
+                          <i class="fas fa-play"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire Nouvelle/Modification Offre -->
+      <div *ngIf="currentTab === 'nouvelle-offre'">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="mb-0">{{ isEditing ? 'Modifier l\'offre' : 'Créer une nouvelle offre' }}</h4>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="offreForm" (ngSubmit)="isEditing ? updateOffre() : creerOffre()">
+
+              <!-- Titre -->
+              <div class="mb-3">
+                <label class="form-label">Titre du poste *</label>
+                <input type="text" class="form-control" formControlName="titre"
+                       [class.is-invalid]="offreForm.get('titre')?.invalid && offreForm.get('titre')?.touched">
+                <div class="invalid-feedback" *ngIf="offreForm.get('titre')?.errors?.['required'] && offreForm.get('titre')?.touched">
+                  Le titre est obligatoire
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <!-- Type de contrat -->
+                  <div class="mb-3">
+                    <label class="form-label">Type de contrat *</label>
+                    <select class="form-control" formControlName="typeContrat"
+                            [class.is-invalid]="offreForm.get('typeContrat')?.invalid && offreForm.get('typeContrat')?.touched">
+                      <option value="">Sélectionnez...</option>
+                      <option *ngFor="let type of typesContrat" [value]="type">{{ type }}</option>
+                    </select>
+                    <div class="invalid-feedback" *ngIf="offreForm.get('typeContrat')?.errors?.['required'] && offreForm.get('typeContrat')?.touched">
+                      Le type de contrat est obligatoire
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <!-- Localisation -->
+                  <div class="mb-3">
+                    <label class="form-label">Localisation *</label>
+                    <input type="text" class="form-control" formControlName="localisation"
+                           [class.is-invalid]="offreForm.get('localisation')?.invalid && offreForm.get('localisation')?.touched">
+                    <div class="invalid-feedback" *ngIf="offreForm.get('localisation')?.errors?.['required'] && offreForm.get('localisation')?.touched">
+                      La localisation est obligatoire
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <!-- Salaire Min -->
+                  <div class="mb-3">
+                    <label class="form-label">Salaire minimum (XOF)</label>
+                    <input type="number" class="form-control" formControlName="salaireMin" min="0">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <!-- Salaire Max -->
+                  <div class="mb-3">
+                    <label class="form-label">Salaire maximum (XOF)</label>
+                    <input type="number" class="form-control" formControlName="salaireMax" min="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date expiration -->
+              <div class="mb-3">
+                <label class="form-label">Date d'expiration *</label>
+                <input type="date" class="form-control" formControlName="dateExpiration"
+                       [class.is-invalid]="offreForm.get('dateExpiration')?.invalid && offreForm.get('dateExpiration')?.touched">
+                <div class="invalid-feedback" *ngIf="offreForm.get('dateExpiration')?.errors?.['required'] && offreForm.get('dateExpiration')?.touched">
+                  La date d'expiration est obligatoire
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mb-3">
+                <label class="form-label">Description du poste *</label>
+                <textarea class="form-control" formControlName="description" rows="4"
+                          [class.is-invalid]="offreForm.get('description')?.invalid && offreForm.get('description')?.touched"></textarea>
+                <div class="invalid-feedback" *ngIf="offreForm.get('description')?.errors?.['required'] && offreForm.get('description')?.touched">
+                  La description est obligatoire
+                </div>
+              </div>
+
+              <!-- Boutons -->
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"
+                        [disabled]="offreForm.invalid" (click)="creerOffre()">
+                  {{ isEditing ? 'Modifier' : 'Publier' }} l'offre
+                </button>
+                <button type="button" class="btn btn-secondary"
+                        *ngIf="isEditing"
+                        (click)="annulerModification()">
+                  Annuler
+                </button>
+                <button type="button" class="btn btn-outline-secondary"
+                        (click)="switchTab('offres')">
+                  Retour aux offres
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

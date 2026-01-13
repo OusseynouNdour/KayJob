@@ -1,0 +1,25 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211130"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "region",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "departement",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ville",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Localisation",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

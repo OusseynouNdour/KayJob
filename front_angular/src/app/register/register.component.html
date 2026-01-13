@@ -1,0 +1,80 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100 bg-light">
+  <div class="card shadow-sm p-4" style="max-width: 480px; width: 100%;">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary mb-2">Créer un compte</h2>
+      <p class="text-muted">Rejoignez JobSenegal et trouvez votre prochain emploi</p>
+    </div>
+
+    <form (ngSubmit)="sInscrire()" #registerForm="ngForm">
+  <div class="row g-2 mb-3">
+    <div class="col">
+      <input type="text" class="form-control" placeholder="Nom" name="lastName" [(ngModel)]="lastName" required>
+    </div>
+    <div class="col">
+      <input type="text" class="form-control" placeholder="Prénom" name="firstName" [(ngModel)]="firstName" required>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Nom d'utilisateur" name="login" [(ngModel)]="login" required>
+  </div>
+
+  <div class="mb-3">
+    <input type="email" class="form-control" placeholder="Adresse email" name="email" [(ngModel)]="email" required>
+  </div>
+
+  <div class="mb-3">
+    <input type="tel" class="form-control" placeholder="Numéro de téléphone" name="telephone" [(ngModel)]="telephone" required>
+  </div>
+
+  <div class="mb-3">
+    <input type="password" class="form-control" placeholder="Mot de passe" name="password" [(ngModel)]="password" required minlength="4">
+  </div>
+
+  <div class="mb-3">
+    <select class="form-select" name="role" [(ngModel)]="role" required (change)="onRoleChange()">
+      <option value="" disabled selected>Je suis...</option>
+      <option value="CANDIDAT">Candidat</option>
+      <option value="RECRUTEUR">Recruteur</option>
+    </select>
+  </div>
+
+  <!-- Champs spécifiques pour CANDIDAT -->
+  <div *ngIf="role === 'CANDIDAT'" class="candidat-fields">
+    <div class="mb-3">
+      <input type="date" class="form-control" placeholder="Date de naissance" name="dateNaissance" [(ngModel)]="dateNaissance">
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Niveau d'étude" name="niveauEtude" [(ngModel)]="niveauEtude">
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Compétences" name="competences" [(ngModel)]="competences">
+    </div>
+  </div>
+
+  <!-- Champs spécifiques pour RECRUTEUR -->
+  <div *ngIf="role === 'RECRUTEUR'" class="recruteur-fields">
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Nom de l'entreprise" name="nomEntreprise" [(ngModel)]="nomEntreprise" required>
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Secteur d'activité" name="secteurActivite" [(ngModel)]="secteurActivite">
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Adresse de l'entreprise" name="adresseEntreprise" [(ngModel)]="adresseEntreprise">
+    </div>
+  </div>
+
+  <button class="btn btn-primary w-100 py-2" type="submit" [disabled]="registerForm.invalid">
+    S'inscrire
+  </button>
+</form>
+
+    <div class="text-center mt-3">
+      <p class="mb-0">
+        Vous avez déjà un compte ?
+        <a (click)="goToLogin()" class="text-decoration-none text-primary">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>

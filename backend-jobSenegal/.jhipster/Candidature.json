@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211128"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "datePostulation",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "EnumStatut",
+      "fieldValues": "EN_ATTENTE,EN_REVUE,ACCEPTEE,REFUSEE"
+    },
+    {
+      "fieldName": "lettreMotivation",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Candidature",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "candidat",
+      "relationshipName": "candidat",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "offreEmploi",
+      "relationshipName": "offre",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

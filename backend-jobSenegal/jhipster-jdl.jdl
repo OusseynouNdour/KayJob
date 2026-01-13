@@ -1,0 +1,87 @@
+enum EnumRole {
+  CANDIDAT,
+  RECRUTEUR,
+  ADMIN
+}
+
+enum EnumStatut {
+  EN_ATTENTE,
+  EN_REVUE,
+  ACCEPTEE,
+  REFUSEE
+}
+
+entity Utilisateur {
+  nom String required,
+  prenom String required,
+  email String required,
+  telephone String,
+  password String required,
+  dateInscription Instant,
+  actif Boolean,
+  role EnumRole
+}
+
+entity Candidat {
+  dateNaissance LocalDate,
+  niveauEtude String,
+  competences String
+}
+
+entity Recruteur {
+  nomEntreprise String,
+  secteurActivite String,
+  adresseEntreprise String
+}
+
+entity CV {
+  fichier Blob required,
+  dateDepot Instant,
+  estPublic Boolean
+}
+
+entity OffreEmploi {
+  titre String required,
+  description String required,
+  datePublication Instant,
+  dateExpiration Instant,
+  salaireMin Double,
+  salaireMax Double,
+  estActive Boolean
+}
+
+entity Candidature {
+  datePostulation Instant,
+  statut EnumStatut,
+  lettreMotivation String
+}
+
+entity TypeContrat {
+  libelle String required,
+  description String
+}
+
+entity Localisation {
+  region String,
+  departement String,
+  ville String
+}
+
+relationship OneToOne {
+  Candidat{utilisateur} to Utilisateur,
+  Recruteur{utilisateur} to Utilisateur
+}
+
+relationship ManyToOne {
+  CV{candidat} to Candidat,
+  OffreEmploi{recruteur} to Recruteur,
+  OffreEmploi{typeContrat} to TypeContrat,
+  OffreEmploi{localisation} to Localisation,
+  Candidature{candidat} to Candidat,
+  Candidature{offre} to OffreEmploi
+}
+
+dto * with mapstruct
+paginate OffreEmploi, Candidature with pagination
+service all with serviceClass
+service all with serviceImpl

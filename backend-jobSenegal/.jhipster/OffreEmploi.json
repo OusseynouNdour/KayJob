@@ -1,0 +1,63 @@
+{
+  "annotations": {
+    "changelogDate": "20250801211127"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "titre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "datePublication",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateExpiration",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "salaireMin",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "salaireMax",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "estActive",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "OffreEmploi",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "recruteur",
+      "relationshipName": "recruteur",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "typeContrat",
+      "relationshipName": "typeContrat",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "localisation",
+      "relationshipName": "localisation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

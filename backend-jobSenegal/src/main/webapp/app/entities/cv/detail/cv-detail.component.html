@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (cV(); as cVRef) {
+      <div>
+        <h2 data-cy="cVDetailsHeading"><span jhiTranslate="jobSenegaApp.cV.detail.title">CV</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ cVRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.cV.fichier">Fichier</span></dt>
+          <dd>
+            <span>{{ cVRef.fichier }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.cV.dateDepot">Date Depot</span></dt>
+          <dd>
+            <span>{{ cVRef.dateDepot | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.cV.estPublic">Est Public</span></dt>
+          <dd>
+            <span>{{ cVRef.estPublic }}</span>
+          </dd>
+          <dt><span jhiTranslate="jobSenegaApp.cV.candidat">Candidat</span></dt>
+          <dd>
+            @if (cV()!.candidat) {
+              <div>
+                <a [routerLink]="['/candidat', cV()!.candidat?.id, 'view']">{{ cVRef.candidat?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/cv', cVRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

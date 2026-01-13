@@ -1,0 +1,10 @@
+{
+  "jobSenegaApp": {
+    "EnumRole": {
+      "null": "",
+      "CANDIDAT": "CANDIDAT",
+      "RECRUTEUR": "RECRUTEUR",
+      "ADMIN": "ADMIN"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+.card {
+  border-radius: 10px;
+}
+
+input:focus, select:focus {
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 0.2rem rgba(10, 102, 194, 0.25);
+}
